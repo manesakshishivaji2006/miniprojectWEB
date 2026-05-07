@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Modern Website</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color:white;
+      min-height:100vh;
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 10%;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      position:sticky;
+      top:0;
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:bold;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin-left:20px;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:#ffd700;
+    }
+
+    .hero{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      text-align:center;
+      height:80vh;
+      padding:20px;
+    }
+
+    .hero h1{
+      font-size:60px;
+      margin-bottom:20px;
+    }
+
+    .hero p{
+      max-width:600px;
+      font-size:20px;
+      line-height:1.6;
+      margin-bottom:30px;
+    }
+
+    .btn{
+      padding:15px 35px;
+      background:#ffd700;
+      color:black;
+      text-decoration:none;
+      border-radius:30px;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      transform:scale(1.1);
+      background:white;
+    }
+
+    .about{
+      padding:60px 10%;
+      text-align:center;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .about h2{
+      font-size:40px;
+      margin-bottom:20px;
+    }
+
+    .about p{
+      max-width:800px;
+      margin:0 auto;
+      font-size:18px;
+      line-height:1.6;
+    }
+
+    .services{
+      padding:60px 10%;
+      text-align:center;
+    }
+
+    .services h2{
+      font-size:40px;
+      margin-bottom:40px;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+      gap:30px;
+      padding:0;
+    }
+
+    .card{
+      background: rgba(255,255,255,0.15);
+      padding:30px;
+      border-radius:20px;
+      backdrop-filter: blur(10px);
+      transition:0.4s;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      background: rgba(255,255,255,0.25);
+    }
+
+    .card h2{
+      margin-bottom:15px;
+    }
+
+    .contact{
+      padding:60px 10%;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .contact h2{
+      text-align:center;
+      font-size:40px;
+      margin-bottom:40px;
+    }
+
+    .contact-form{
+      max-width:600px;
+      margin:0 auto;
+      display:grid;
+      gap:20px;
+    }
+
+    .contact-form input,
+    .contact-form textarea{
+      padding:15px;
+      border:none;
+      border-radius:10px;
+      background: rgba(255,255,255,0.1);
+      color:white;
+      font-size:16px;
+    }
+
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder{
+      color: rgba(255,255,255,0.7);
+    }
+
+    .contact-form button{
+      padding:15px;
+      background:#ffd700;
+      color:black;
+      border:none;
+      border-radius:10px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .contact-form button:hover{
+      background:white;
+    }
+
+    .testimonials{
+      padding:60px 10%;
+      text-align:center;
+    }
+
+    .testimonials h2{
+      font-size:40px;
+      margin-bottom:40px;
+    }
+
+    .testimonial{
+      background: rgba(255,255,255,0.15);
+      padding:30px;
+      border-radius:20px;
+      margin-bottom:20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .gallery{
+      padding:60px 10%;
+      text-align:center;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .gallery h2{
+      font-size:40px;
+      margin-bottom:40px;
+    }
+
+    .gallery-grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+      gap:20px;
+    }
+
+    .gallery-item{
+      background: rgba(255,255,255,0.15);
+      padding:40px;
+      border-radius:20px;
+      backdrop-filter: blur(10px);
+      transition:0.4s;
+    }
+
+    .gallery-item:hover{
+      transform:scale(1.05);
+      background: rgba(255,255,255,0.25);
+    }
+
+    footer{
+      text-align:center;
+      padding:20px;
+      background: rgba(0,0,0,0.2);
+      margin-top:40px;
+    }
+
+    @media(max-width:768px){
+      .hero h1{
+        font-size:40px;
+      }
+
+      nav{
+        display:none;
+      }
+
+      .cards{
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">MySite</div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <h1>Build Your Dream Website</h1>
+    <p>
+      Create beautiful, responsive, and modern websites using HTML and CSS.
+      Make your ideas stand out with stylish designs.
+    </p>
+
+    <a href="#" class="btn">Get Started</a>
+  </section>
+
+  <section class="about" id="about">
+    <h2>About Us</h2>
+    <p>
+      We are a team of passionate web designers dedicated to creating stunning websites without the need for complex JavaScript. Our focus is on clean, efficient code that works seamlessly across all devices. With years of experience in HTML and CSS, we bring your vision to life with modern techniques and best practices.
+    </p>
+  </section>
+
+  <section class="services" id="services">
+    <h2>Our Services</h2>
+    <div class="cards">
+
+      <div class="card">
+        <h2>Modern Design</h2>
+        <p>Clean and professional layouts with smooth effects.</p>
+      </div>
+
+      <div class="card">
+        <h2>Responsive</h2>
+        <p>Looks great on desktop, tablet, and mobile devices.</p>
+      </div>
+
+      <div class="card">
+        <h2>Fast Performance</h2>
+        <p>Lightweight website with pure HTML and CSS.</p>
+      </div>
+
+      <div class="card">
+        <h2>Custom Solutions</h2>
+        <p>Tailored designs to meet your specific needs.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <form class="contact-form">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <section class="testimonials">
+    <h2>What Our Clients Say</h2>
+    <div class="testimonial">
+      <p>"Amazing work! The website looks professional and loads fast."</p>
+      <cite>- Client A</cite>
+    </div>
+    <div class="testimonial">
+      <p>"Highly recommend for anyone needing a simple, effective site."</p>
+      <cite>- Client B</cite>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <h2>Our Work</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item">Project 1</div>
+      <div class="gallery-item">Project 2</div>
+      <div class="gallery-item">Project 3</div>
+      <div class="gallery-item">Project 4</div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 MySite | Designed with HTML & CSS
+  </footer>
+
+</body>
+</html>
